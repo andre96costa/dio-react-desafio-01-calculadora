@@ -1,9 +1,12 @@
 import { InputContaier } from "./styles";
 
-export default function Input() {
+export default function Input({value}) {
   return (
     <InputContaier>
-        <input />
+        <input 
+          disabled
+          value={value} 
+        />
     </InputContaier>
   )
 }
