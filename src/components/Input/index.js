@@ -1,8 +1,9 @@
+import { InputContaier } from "./styles";
 
 export default function Input() {
   return (
-    <div>
-        
-    </div>
+    <InputContaier>
+        <input />
+    </InputContaier>
   )
 }
