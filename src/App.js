@@ -42,6 +42,30 @@ export default function App() {
     }
   }
 
+  const handleMultiNumbers = () => {
+    if (firstNumber === '0') {
+      setFirstNumber(String(currentNumber));
+      setCurrentNumber('0');
+      setOperation('*')
+    }else {
+      const mul = Number(firstNumber) * Number(currentNumber);
+      setCurrentNumber(String(mul));
+      setOperation('');
+    }
+  }
+
+  const handleDivNumbers = () => {
+    if (firstNumber === '0') {
+      setFirstNumber(String(currentNumber));
+      setCurrentNumber('0');
+      setOperation('/')
+    }else {
+      const div = Number(firstNumber) / Number(currentNumber);
+      setCurrentNumber(String(div));
+      setOperation('');
+    }
+  }
+
   const handleEquals = () => {
     if (firstNumber !== '0' && operation !== '' && currentNumber !== '0') {
       switch (operation) {
@@ -50,6 +74,12 @@ export default function App() {
           break;
         case '-':
           handleSubNumbers();
+          break;
+          case '*':
+          handleMultiNumbers();
+          break;
+          case '/':
+          handleDivNumbers();
           break;
         default:
           break;
@@ -64,10 +94,10 @@ export default function App() {
           value={currentNumber}
         />
         <Row>
-          <Button label="x" onClick={() => handleAddNumber('x')} />
-          <Button label="/" onClick={() => handleAddNumber('/')} />
+          <Button label="x" onClick={handleMultiNumbers} />
+          <Button label="/" onClick={handleDivNumbers} />
           <Button label="C" onClick={handleClear} />
-          <Button label="." onClick={() => handleAddNumber('x')} />
+          <Button label="."  />
         </Row>
         <Row>
           <Button label="7" onClick={() => handleAddNumber('7')} />
