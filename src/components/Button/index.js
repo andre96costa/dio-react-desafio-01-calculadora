@@ -1,8 +1,9 @@
+import { ButtonContainer } from "./styles";
 
-export default function Button() {
+export default function Button({ label, onClick }) {
   return (
-    <div>
-        
-    </div>
+    <ButtonContainer onClick={onClick}>
+        { label }
+    </ButtonContainer>
   )
 }
