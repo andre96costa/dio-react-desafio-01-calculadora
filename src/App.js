@@ -18,6 +18,18 @@ export default function App() {
     setOperation('');
   }
 
+  const handleSubNumbers = () => {
+    if (firstNumber === '0') {
+      setFirstNumber(String(currentNumber));
+      setCurrentNumber('0');
+      setOperation('-')
+    }else {
+      const sub = Number(firstNumber) - Number(currentNumber);
+      setCurrentNumber(String(sub));
+      setOperation('');
+    }
+  }
+
   const handleSumNumbers = () => {
     if (firstNumber === '0') {
       setFirstNumber(String(currentNumber));
@@ -36,6 +48,9 @@ export default function App() {
         case '+':
           handleSumNumbers();
           break;
+        case '-':
+          handleSubNumbers();
+          break;
         default:
           break;
       }
@@ -52,13 +67,13 @@ export default function App() {
           <Button label="x" onClick={() => handleAddNumber('x')} />
           <Button label="/" onClick={() => handleAddNumber('/')} />
           <Button label="C" onClick={handleClear} />
-          <Button label="x" onClick={() => handleAddNumber('x')} />
+          <Button label="." onClick={() => handleAddNumber('x')} />
         </Row>
         <Row>
           <Button label="7" onClick={() => handleAddNumber('7')} />
           <Button label="8" onClick={() => handleAddNumber('8')} />
           <Button label="9" onClick={() => handleAddNumber('9')} />
-          <Button label="-" onClick={() => handleAddNumber('-')} />
+          <Button label="-" onClick={handleSubNumbers} />
         </Row>
         <Row>
           <Button label="6" onClick={() => handleAddNumber('6')} />
